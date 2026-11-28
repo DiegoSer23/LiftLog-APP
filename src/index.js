@@ -49,17 +49,24 @@ const server = createServer(async (req, res) => {
     }
 
     if (req.method === 'POST' && req.url === '/workouts') {
-      const newWorkout = await getBody(req);
+      const body = await getBody(req);
 
-      if (newWorkout === null || typeof newWorkout !== 'object' || Array.isArray(newWorkout)) {
+      if (body === null || typeof body !== 'object' || Array.isArray(body)) {
         throw new HttpError(400, 'Invalid JSON object');
       }
 
-      if (!('sets' in newWorkout) || !('reps' in newWorkout)) {
-        throw new HttpError(400, '"reps" and or "sets" fields are required');
+      const { exercise, sets, reps, weight } = body;
+      if (typeof exercise !== 'string' || !exercise.trim()) {
+        return sendJson(res, 400, { error: '"exercise" is required' });
+      }
+      
+      for (const [key, val] of Object.entries({ sets, reps, weight })) {
+        if (typeof val !== 'number' || val < 0) {
+          return sendJson(res, 400, { error: `"${key}" must be a non-negative number` });
+        }
       }
 
-      const item = { ...newWorkout, id: randomUUID() };
+      const item = { ...body, id: randomUUID() };
       const workouts = await loadWorkouts();
       workouts.push(item);
       await saveWorkouts(workouts);

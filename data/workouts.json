@@ -1,42 +1,42 @@
 [
   {
-    "id": "1",
+    "id": 1,
     "exercise": "Weighted Pullups",
-    "sets": "2",
-    "reps": "6",
-    "weight": "30",
+    "sets": 2,
+    "reps": 6,
+    "weight": 30,
     "variation": "N/A"
   },
   {
-    "id": "2",
+    "id": 2,
     "exercise": "Handstand Pushups",
-    "sets": "2",
-    "reps": "8",
-    "weight": "0",
+    "sets": 2,
+    "reps": 8,
+    "weight": 0,
     "variation": "Freestanding"
   },
   {
-    "id": "3",
+    "id": 3,
     "exercise": "Front Lever Rows",
-    "sets": "2",
-    "reps": "8",
-    "weight": "0",
+    "sets": 2,
+    "reps": 8,
+    "weight": 0,
     "variation": "Advanced Tuck"
   },
   {
-    "id": "4",
+    "id": 4,
     "exercise": "Inclined Bench Press",
-    "sets": "2",
-    "reps": "7",
-    "weight": "65",
+    "sets": 2,
+    "reps": 7,
+    "weight": 65,
     "variation": "N/A"
   },
   {
-    "id": "5",
+    "id": 5,
     "exercise": "Inclined Bicep Curls",
-    "sets": "2",
-    "reps": "5",
-    "weight": "18",
+    "sets": 2,
+    "reps": 5,
+    "weight": 18,
     "variation": "N/A"
   }
 ]
