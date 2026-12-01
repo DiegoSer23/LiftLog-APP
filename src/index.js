@@ -3,7 +3,6 @@ import { loadWorkouts, saveWorkouts } from './workouts.repo.js';
 import { randomUUID } from 'node:crypto';
 import { HttpError } from './errors.js';
 
-const DATA_FILE = new URL('../data/workouts.json', import.meta.url);
 const hostname = '127.0.0.1';
 const port = 3000;
 
@@ -38,14 +37,20 @@ function sendJson(res, status, data) {
 
 const server = createServer(async (req, res) => {
   try {
-    const parts = req.url.split('/');
+    const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+    const { pathname } = parsedUrl;
+    const segments = parsedUrl.pathname.split('/').filter(Boolean);
 
-    if (req.method === 'GET' && req.url === '/health') {
+    if ((pathname.length > 1 && pathname.endsWith('/')) || segments.length > 2) {
+      throw new HttpError(404, 'Invalid path');
+    }
+
+    if (req.method === 'GET' && segments[0] === 'health') {
       return sendJson(res, 200, { ok: true });
     }
 
-    if (req.method === 'GET' && parts[1] === 'workouts' && parts[2]) {
-      const id = parts[2];
+    if (req.method === 'GET' && segments[0] === 'workouts' && segments[1]) {
+      const id = segments[1];
 
       const workouts = await loadWorkouts();
       const workout = workouts.find((w) => w.id === id);
@@ -54,24 +59,28 @@ const server = createServer(async (req, res) => {
         throw new HttpError(404, `Workout ${id} not found`);
       }
 
-      return sendJson(res, 200, workouts);
+      return sendJson(res, 200, workout);
     }
   
-    if (req.method === 'GET' && req.url === '/workouts') {
+    if (req.method === 'GET' && segments[0] === 'workouts') {
       const workouts = await loadWorkouts();
       return sendJson(res, 200, workouts);
     }
 
-    if (req.method === 'POST' && req.url === '/workouts') {
+    if (req.method === 'POST' && segments[0] === 'workouts') {
       const body = await getBody(req);
 
       if (body === null || typeof body !== 'object' || Array.isArray(body)) {
         throw new HttpError(400, 'Invalid JSON object');
       }
 
-      const { exercise, sets, reps, weight } = body;
+      const { date, exercise, sets, reps, weight } = body;
       if (typeof exercise !== 'string' || !exercise.trim()) {
         throw new HttpError(400, 'Exercise is required');
+      }
+
+      if (typeof date !== 'string' || !date.trim()) {
+        throw new HttpError(400, 'Date is required');
       }
 
       for (const [key, val] of Object.entries({ sets, reps, weight })) {
@@ -87,41 +96,47 @@ const server = createServer(async (req, res) => {
       return sendJson(res, 201, item);
     }
 
-    if (req.method === 'PATCH' && parts[1] === 'workouts' && parts[2]) {
+    if (req.method === 'PATCH' && segments[0] === 'workouts' && segments[1]) {
       const body = await getBody(req);
 
       if (body === null || typeof body !== 'object' || Array.isArray(body)) {
         throw new HttpError(400, 'Invalid JSON object');
       }
 
-      const { exercise, sets, reps, weight } = body;
-      if (typeof exercise !== 'string' || !exercise.trim()) {
-        throw new HttpError(400, 'Exercise is required');
+      const { date, exercise, sets, reps, weight } = body;
+      if (exercise !== undefined) {
+          if (typeof exercise !== 'string' || !exercise.trim()) {
+            throw new HttpError(400, 'Exercise is required');
+        }
       }
-
-      for (const [key, val] of Object.entries({ sets, reps, weight })) {
-        if (typeof val !== 'number' || val < 0) {
-          throw new HttpError(400, `"${key}" must be a non-negative number`);
+      
+      if (date !== undefined) {
+        if (typeof date !== 'string' || !date.trim()) {
+          throw new HttpError(400, 'Date is required');
         }
       }
 
-      const id = parts[2];
-
-      const workouts = await loadWorkouts();
-      const workout = workouts.find((w) => w.id === id);
-
-      if (!workout) {
-        throw new HttpError(404, `Workout ${id} not found`);
+      for (const [key, val] of Object.entries({ sets, reps, weight })) {
+        if (val !== undefined) {
+          if (typeof val !== 'number' || val < 0) {
+            throw new HttpError(400, `"${key}" must be a non-negative number`);
+          }
+        }
       }
 
-      const updatedWorkout = { ...workout, ...body, id: id }
-      workouts.push(updatedWorkout);
+      const id = segments[1];
+
+      const workouts = await loadWorkouts();
+      const index = workouts.findIndex((w) => w.id === id);
+      if (index === -1) throw new HttpError(404, `Workout ${id} not found`);
+
+      workouts[index] = { ...workouts[index], ...body, id };
       await saveWorkouts(workouts);
-      return sendJson(res, 201, item);
+      return sendJson(res, 200, workouts[index]);
     }
 
-    if (req.method === 'DELETE' && parts[1] === 'workouts' && parts[2]) {
-      const id = parts[2];
+    if (req.method === 'DELETE' && segments[0] === 'workouts' && segments[1]) {
+      const id = segments[1];
 
       const workouts = await loadWorkouts();
       const workout = workouts.find((w) => w.id === id);
@@ -132,7 +147,7 @@ const server = createServer(async (req, res) => {
 
       const updatedWorkouts = workouts.filter(workout => workout.id !== id);
       await saveWorkouts(updatedWorkouts);
-      return sendJson(res, 204, { });
+      res.writeHead(204); res.end();
     }
 
     return sendJson(res, 404, { error: 'No resource found' });

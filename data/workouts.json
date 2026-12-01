@@ -1,14 +1,16 @@
 [
   {
-    "id": 1,
+    "id": "a9b1ba9f-ff58-47c2-ac38-1d4f613810ad",
+    "date": "2026-11-30",
     "exercise": "Weighted Pullups",
     "sets": 2,
     "reps": 6,
     "weight": 30,
-    "variation": "N/A"
+    "variation": null
   },
   {
-    "id": 2,
+    "id": "d923fbf1-2fd3-49d3-a13c-60364f6e5f57",
+    "date": "2026-11-30",
     "exercise": "Handstand Pushups",
     "sets": 2,
     "reps": 8,
@@ -16,7 +18,8 @@
     "variation": "Freestanding"
   },
   {
-    "id": 3,
+    "id": "aafef0a6-8b76-4a0e-9dfc-d26557691f6a",
+    "date": "2026-11-30",
     "exercise": "Front Lever Rows",
     "sets": 2,
     "reps": 8,
@@ -24,19 +27,123 @@
     "variation": "Advanced Tuck"
   },
   {
-    "id": 4,
+    "id": "760362db-62a0-4b81-b1b3-bad000ef8f34",
+    "date": "2026-11-30",
     "exercise": "Inclined Bench Press",
     "sets": 2,
     "reps": 7,
     "weight": 65,
-    "variation": "N/A"
+    "variation": null
   },
   {
-    "id": 5,
+    "id": "599a4b73-8ee3-4c89-8308-93617036a27d",
+    "date": "2026-11-30",
     "exercise": "Inclined Bicep Curls",
     "sets": 2,
     "reps": 5,
     "weight": 18,
-    "variation": "N/A"
+    "variation": null
+  },
+  {
+    "date": "2026-11-27",
+    "exercise": "Squat",
+    "sets": 3,
+    "reps": 5,
+    "weight": 100,
+    "variation": null,
+    "id": "baccf293-f0a7-470f-bde3-3b35308a4ad6"
+  },
+  {
+    "id": "d484234a-14a8-4169-a12c-61a39dc41a53",
+    "date": "2026-11-27",
+    "exercise": "Row",
+    "sets": 3,
+    "reps": 8,
+    "weight": 60
+  },
+  {
+    "date": "2026-11-27",
+    "exercise": "Squat",
+    "sets": 3,
+    "reps": 5,
+    "weight": 100,
+    "variation": null,
+    "id": "f3058bd8-504b-4472-bd14-ab8165215bbf"
+  },
+  {
+    "id": "ac4af0bd-7a49-4848-b3e0-b5cdc3106b18",
+    "date": "2026-11-27",
+    "exercise": "Row",
+    "sets": 3,
+    "reps": 8,
+    "weight": 60
+  },
+  {
+    "date": "2026-11-27",
+    "exercise": "Squat",
+    "sets": 3,
+    "reps": 5,
+    "weight": 100,
+    "variation": null,
+    "id": "9d74400d-b182-46bc-afcd-4b78bbb8556d"
+  },
+  {
+    "id": "57ac59c6-3ec3-4bc1-ade1-3d17d6e5f8a7",
+    "date": "2026-11-27",
+    "exercise": "Row",
+    "sets": 3,
+    "reps": 8,
+    "weight": 60
+  },
+  {
+    "date": "2026-11-27",
+    "exercise": "Squat",
+    "sets": 3,
+    "reps": 5,
+    "weight": 100,
+    "variation": null,
+    "id": "9d4c085d-b328-4244-b968-7371384d5339"
+  },
+  {
+    "id": "d9ce5c81-f0c8-434e-9370-1af077588626",
+    "date": "2026-11-27",
+    "exercise": "Row",
+    "sets": 3,
+    "reps": 8,
+    "weight": 60
+  },
+  {
+    "date": "2026-11-27",
+    "exercise": "Squat",
+    "sets": 3,
+    "reps": 5,
+    "weight": 100,
+    "variation": null,
+    "id": "c7449945-4034-4047-b2fb-48a71064941f"
+  },
+  {
+    "id": "6921fcea-21a4-499a-b292-82d74d6a2aea",
+    "date": "2026-11-27",
+    "exercise": "Row",
+    "sets": 3,
+    "reps": 8,
+    "weight": 60
+  },
+  {
+    "date": "2026-11-27",
+    "exercise": "Squat",
+    "sets": 3,
+    "reps": 5,
+    "weight": 100,
+    "variation": null,
+    "id": "9f53021c-bfa4-47ad-942e-2cdf6351e568"
+  },
+  {
+    "id": "baa57ff9-35a7-4b5e-b766-7b0fc48f11f4",
+    "date": "2026-11-27",
+    "exercise": "Row",
+    "sets": 3,
+    "reps": 8,
+    "weight": 60
   }
 ]
