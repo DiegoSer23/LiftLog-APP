@@ -1,5 +1,11 @@
 export function errorHandler(err, req, res, next) {
-  // TODO: your Stage 2 catch-block logic goes here
-  // TODO: express.json() throws on bad JSON with err.type === 'entity.parse.failed'
-  //       → should become a 400, not a 500
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'Invalid JSON' });
+  }
+
+  const status = err.status ?? 500;
+  res.status(status).json({
+    error: status >= 500 ? 'Something went wrong' : err.message,
+    ...(err.details && { details: err.details }),
+  });
 }

@@ -9,6 +9,11 @@ export async function getById(id) {
     return workout;
 }
 
+export async function list() {
+    const workouts = await repo.loadWorkouts();
+    return workouts;
+}
+
 export async function create(body) {
     const workouts = await repo.loadWorkouts();
     const workout = { ...body, id: randomUUID() };

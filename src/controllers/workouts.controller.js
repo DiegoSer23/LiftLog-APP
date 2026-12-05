@@ -5,6 +5,11 @@ export async function getById(req, res) {
     res.json(workout);
 }
 
+export async function list(req, res) {
+    const workouts = await service.list();
+    res.json(workouts);
+}
+
 export async function create(req, res) {
     const workout = await service.create(req.body);
     res.status(201).json(workout);
