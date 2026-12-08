@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
-const DATA_FILE = new URL('../data/workouts.json', import.meta.url);
+const DATA_FILE = new URL('../../data/workouts.json', import.meta.url);
 
 export async function loadWorkouts() {
   try {

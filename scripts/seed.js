@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { saveWorkouts } from '../src/workouts.repo.js';
+import { saveWorkouts } from '../src/repositories/workouts.repo.js';
 
 const today = new Date().toISOString().slice(0, 10);
 

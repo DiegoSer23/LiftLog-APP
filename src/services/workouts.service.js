@@ -20,7 +20,7 @@ export async function create(body) {
 
     workouts.push(workout);
     await repo.saveWorkouts(workouts);
-    return workouts;
+    return workout;
 }
 
 export async function update(id, body) {
