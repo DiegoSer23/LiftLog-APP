@@ -14,4 +14,21 @@ export const createWorkoutSchema = z.object({
   variation: workoutFields.variation.default(null),
 });
 
+export const listQuerySchema = z.object({
+  from: z.iso.date().optional(),
+  to: z.iso.date().optional(),
+  exercise: z.string().trim().min(1).optional(),
+}).refine((data) => {
+  if (data.from === undefined || data.to === undefined) {
+    return true;
+  }
+
+  return data.from <= data.to;
+},
+{
+  message: "Date from must be older than to date",
+  path: ["from"]
+}
+);
+
 export const updateWorkoutSchema = z.object(workoutFields).partial();

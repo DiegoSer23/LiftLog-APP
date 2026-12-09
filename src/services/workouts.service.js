@@ -9,9 +9,18 @@ export async function getById(id) {
     return workout;
 }
 
-export async function list() {
+export async function list({ from, to, exercise } = {}) {
     const workouts = await repo.loadWorkouts();
-    return workouts;
+    const normalizedExercise = exercise?.trim().toLowerCase();
+
+    return workouts.filter((workout) => {
+        if (from && workout.date < from) return false;
+        if (to && workout.date > to) return false;
+        if (normalizedExercise && !workout.exercise.toLowerCase().includes(normalizedExercise)) {
+            return false;
+        }
+        return true;
+    });
 }
 
 export async function create(body) {

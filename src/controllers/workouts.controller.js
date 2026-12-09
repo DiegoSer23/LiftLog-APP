@@ -6,7 +6,7 @@ export async function getById(req, res) {
 }
 
 export async function list(req, res) {
-    const workouts = await service.list();
+    const workouts = await service.list({ from: req.query.from, to: req.query.to, exercise: req.query.exercise});
     res.json(workouts);
 }
 
