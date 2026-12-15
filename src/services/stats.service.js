@@ -31,6 +31,8 @@ export async function generateWeekly() {
         const totalEntryReps = sets * repsPerSet;
         const entryVolume = totalEntryReps * weight;
 
+        if (weight === 0) entryVolume = totalEntryReps;
+
         if (!acc[key]) {
             acc[key] = {
                 exercise: rawName,
