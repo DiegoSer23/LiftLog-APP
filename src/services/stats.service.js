@@ -1,21 +1,20 @@
 import * as repo from '../repositories/workouts.repo.js';
 import { HttpError } from '../errors.js';
+import { getWeekRange, todayLocal } from '../utils/dates.js';
 
-export async function generateWeekly() {
+export async function getWeekly({ week } = {}) {
     const workouts = await repo.loadWorkouts();
-    const now = new Date();
-    const currentDay = now.getUTCDay() || 7;
-
-    const startWeekDay = new Date(Date.UTC(
-        now.getUTCFullYear(),
-        now.getUTCMonth(),
-        now.getUTCDate() - (currentDay - 1)
-    ));
-    const fromMondayDate = startWeekDay.toISOString().slice(0, 10);
-    const endBoundary = now;
+    let from, to;
+    if (week) {
+        ({ from, to } = getWeekRange(week));
+    }
+    else {
+        const today = todayLocal();
+        ({ from, to } = getWeekRange(today));
+    }
     const rangedWorkouts = workouts.filter((workout) => {
-        const workoutDate = new Date(workout.date);
-        return workoutDate >= fromMondayDate && workoutDate <= endBoundary;
+        const workoutDate = workout.date;
+        return workoutDate >= from && workoutDate <= to;
     });
 
     const summaryByExercise = rangedWorkouts.reduce((acc, workout) => {

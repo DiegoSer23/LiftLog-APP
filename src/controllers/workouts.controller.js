@@ -6,17 +6,17 @@ export async function getById(req, res) {
 }
 
 export async function list(req, res) {
-    const workouts = await service.list({ from: req.query.from, to: req.query.to, exercise: req.query.exercise});
+    const workouts = await service.list({ from: req.validated.from, to: req.validated.to, exercise: req.validated.exercise});
     res.json(workouts);
 }
 
 export async function create(req, res) {
-    const workout = await service.create(req.body);
+    const workout = await service.create(req.validated.body);
     res.status(201).json(workout);
 }
 
 export async function update(req, res) {
-    const workout = await service.update(req.params.id, req.body);
+    const workout = await service.update(req.params.id, req.validated.body);
     res.json(workout);
 }
 
